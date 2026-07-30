@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kak ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#050816;
+color:white;
+height:100vh;
+}
+
+section{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(.95);
+}
+
+h1{
+font-size:55px;
+margin-bottom:15px;
+text-align:center;
+}
+
+h2{
+font-size:34px;
+margin-bottom:20px;
+text-align:center;
+}
+
+p{
+font-size:20px;
+text-align:center;
+line-height:1.8;
+max-width:700px;
+padding:0 20px;
+}
+
+button{
+margin-top:35px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+background:#ff4f8b;
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+
+0%,100%{
+opacity:.2;
+}
+
+50%{
+opacity:1;
+}
+
+}
+
+#gift{
+
+font-size:120px;
+cursor:pointer;
+transition:.4s;
+
+}
+
+#gift:hover{
+
+transform:scale(1.15) rotate(-5deg);
+
+}
+
+#page3{
+
+background:linear-gradient(135deg,#ff6ea8,#ff9fc8);
+
+}
+
+.card{
+
+background:white;
+color:#444;
+width:90%;
+max-width:700px;
+padding:35px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,.3);
+
+}
+
+.card h2{
+
+color:#ff4081;
+
+}
+
+.type{
+
+white-space:pre-line;
+font-size:19px;
+line-height:1.8;
+margin-top:20px;
+
+}
+
+.balloon{
+
+position:absolute;
+bottom:-120px;
+width:45px;
+height:60px;
+border-radius:50%;
+animation:up linear infinite;
+
+}
+
+@keyframes up{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-120vh);
+}
+
+}
+
+.confetti{
+
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 4s linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0);
+}
+
+100%{
+transform:translateY(120vh) rotate(720deg);
+}
+
+}
+
+#page5{
+
+background:#111;
+
+}
+
+#heart{
+
+font-size:90px;
+animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.2);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.love{
+
+position:absolute;
+font-size:25px;
+animation:love 6s linear infinite;
+opacity:.7;
+
+}
+
+@keyframes love{
+
+0%{
+
+transform:translateY(100vh);
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<section id="page1">
+
+<h1>Hai Kak... 🌙</h1>
+
+<p>
+
+Ada seseorang yang ingin menyampaikan sesuatu...
+
+</p>
+
+<button onclick="nextPage(2)">
+
+💖 Lanjutkan
+
+</button>
+
+</section>
+
+<section id="page2" class="hidden">
+
+<h2>Sentuh hadiahnya... 🎁</h2>
+
+<div id="gift" onclick="openGift()">
+
+🎁
+
+</div>
+
+</section>
+
+<section id="page3" class="hidden">
+
+<h1>
+
+🎂 Happy Birthday
+
+</h1>
+
+<h2>
+
+Azzahra Rahelia Jazuli
+
+</h2>
+
+<p>
+
+23 Tahun
+
+</p>
+<button onclick="showLetter()">
+
+💌 Baca Ucapan
+
+</button>
+
+</section>
+
+<section id="page4" class="hidden">
+
+<div class="card">
+
+<h2>💖 Untuk Kakakku Tersayang 💖</h2>
+
+<p id="typing" class="type"></p>
+
+<button id="nextBtn" style="display:none;" onclick="showFinal()">
+
+❤️ Buka Pesan Terakhir
+
+</button>
+
+</div>
+
+</section>
+
+<section id="page5" class="hidden">
+
+<div id="heart">❤️</div>
+
+<h1>Love You Kak</h1>
+
+<p>
+
+Terima kasih sudah menjadi kakak terbaik.
+
+<br><br>
+
+Semoga Kakak selalu sehat, bahagia,
+
+dilancarkan rezekinya,
+
+dan semoga Allah segera mempertemukan Kakak
+
+dengan jodoh terbaik.
+
+<br><br>
+
+Aamiin 🤲
+
+</p>
+
+<button onclick="location.reload()">
+
+🔄 Putar Lagi
+
+</button>
+
+</section>
+
+<script>
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*2+"s";
+
+document.getElementById("stars").appendChild(s);
+
+}
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.background="hsl("+Math.random()*360+",80%,65%)";
+
+b.style.animationDuration=(6+Math.random()*6)+"s";
+
+document.body.appendChild(b);
+
+}
+
+function nextPage(n){
+
+document.querySelectorAll("section").forEach(e=>e.classList.add("hidden"));
+
+document.getElementById("page"+n).classList.remove("hidden");
+
+}
+
+function openGift(){
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+document.body.appendChild(c);
+
+}
+
+setTimeout(()=>{
+
+nextPage(3);
+
+},700);
+
+}
+
+const text=`Selamat ulang tahun yang ke-23 ya Kak ❤️
+
+Maaf ya adek sering ngerepotin Kakak.
+
+Terima kasih karena selalu sabar dan selalu ada buat adek.
+
+Semoga Kakak selalu sehat, panjang umur, dimudahkan semua urusannya, dilancarkan rezekinya, dan semua impiannya tercapai.
+
+Semoga Allah segera mempertemukan Kakak dengan jodoh terbaik yang selalu mencintai, menjaga, dan membahagiakan Kakak.
+
+Terima kasih sudah menjadi kakak terbaik.
+
+❤️ Happy Birthday ❤️
+
+— Dari Adikmu —`;
+
+function showLetter(){
+
+nextPage(4);
+
+let i=0;
+
+let target=document.getElementById("typing");
+
+target.innerHTML="";
+
+let typing=setInterval(()=>{
+
+target.innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(typing);
+
+document.getElementById("nextBtn").style.display="inline-block";
+
+}
+
+},35);
+
+}
+function showFinal(){
+
+nextPage(5);
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.className="love";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+}
+
+for(let i=0;i<200;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+c.style.animationDelay=Math.random()+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
